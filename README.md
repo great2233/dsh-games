@@ -48,6 +48,6 @@
 ## 发布信息
 
 - 托管：GitHub Pages（`main` 分支根目录，`.nojekyll`）。
-- 游戏构建：`buildId 8ba61b7c0573`（Game Studio）；产物 `sunny-farm/index.html` 为 9,776,738 B、SHA-256 `ECD21B222300FAA35B5FC77BCFF22892E2038FF6F65F796BCA434DA907F8C5EB`；CSP 仅对 `media-src` 放宽 `https:` 供网络电台，`connect-src` 仍为 `'none'`。
+- 游戏构建：`buildId 8ba61b7c0573`（Game Studio）；产物 `sunny-farm/index.html` 为 9,776,782 B、SHA-256 `D2588D48EEF693B087D6F60F48EC48C962B3F8EE3689FE0BDCE27C8359CA0A54`；CSP 仅对 `media-src` 放宽 `https:` 供网络电台，`connect-src` 仍为 `'none'`。
 - 游戏墙入口：<https://great2233.github.io/dsh-games/>；Game Studio 在线源：`great2233/dsh-games`（含 `games.json` 与 `.dsh-game-studio.json` 标记）。
 - 由 **DSH Game Studio** 构建；第十轮由 render-dev / sea-dev / gamepad-dev / mobile-dev / ui-dev / arch-dev 与 lead 协作完成。
