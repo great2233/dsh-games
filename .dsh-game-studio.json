@@ -1,0 +1,16 @@
+{
+  "tool": "dsh-game-studio",
+  "version": 1,
+  "games": {
+    "sunny-farm": {
+      "title": "暖阳小农场",
+      "source": "6f02d31f1e9c3522",
+      "publishedAt": "2026-12-19T16:13:15.783Z",
+      "buildId": "ecd21b222300",
+      "dimension": "2d",
+      "orientation": "landscape",
+      "cover": "sunny-farm/cover.jpg"
+    }
+  },
+  "wall": null
+}

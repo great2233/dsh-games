@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="《暖阳小农场》Sunny Hollow Farm — 一款暖烘烘的 2D 像素种田生活小游戏。种萝卜、逛集市、海边钓鱼、乘船出海、弹钢琴、听留声机、接上真实网络电台、读《暖阳镇日报》。支持键鼠、标准手柄与手机横屏触控。">
+<meta property="og:title" content="暖阳小农场 · Sunny Hollow Farm">
+<meta property="og:description" content="从一间暖烘烘的小屋开始的 2D 像素种田生活。现在可以直接在线游玩。">
+<meta property="og:image" content="assets/cover.jpg">
+<title>暖阳小农场 · Sunny Hollow Farm — 在线游玩</title>
+<style>
+:root{
+  --cream:#fbf3df; --cream2:#f5e8c9; --paper:#fffaf0; --ink:#3a2d22; --ink2:#6a5440;
+  --sage:#6f8f5a; --sage-d:#45603c; --honey:#e9a83a; --honey-d:#b8731f; --terra:#c56a4b;
+  --wood:#5a3c29; --wood-d:#3a251a; --line:rgba(90,60,41,.16); --shadow:0 18px 46px rgba(60,38,22,.16);
+  --radius:22px; --max:1120px;
+  --font:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  --serif:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75;background:var(--cream);
+  background-image:radial-gradient(1100px 500px at 85% -10%,rgba(246,190,92,.28),transparent 65%),radial-gradient(900px 480px at -10% 22%,rgba(126,160,107,.22),transparent 65%);}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(251,243,223,.86);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.brand .sun{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ffe39a,#f2b43d 62%,#d68b25);box-shadow:0 0 0 4px rgba(233,168,58,.22);flex:none}
+.brand small{font-family:var(--serif);font-weight:600;color:var(--ink2);font-size:11px;letter-spacing:.14em;display:block;line-height:1.2}
+.brand b{display:block;line-height:1.2}
+.nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.nav a{padding:8px 13px;border-radius:99px;text-decoration:none;font-size:14px;color:var(--ink2);font-weight:600}
+.nav a:hover{background:rgba(233,168,58,.16);color:var(--ink)}
+.nav .go{background:var(--wood);color:#fff7e6;padding:9px 18px;box-shadow:0 4px 0 var(--wood-d)}
+.nav .go:hover{background:#6e4a32;color:#fff}
+@media(max-width:680px){.nav a:not(.go){display:none}.brand small{display:none}}
+.hero{padding:34px 0 10px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:24px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-d);background:rgba(111,143,90,.13);border:1px solid rgba(111,143,90,.24);padding:6px 12px;border-radius:99px}
+h1{font-size:clamp(40px,6.2vw,74px);line-height:1.08;margin:18px 0 8px;letter-spacing:.01em;font-weight:900;color:var(--wood-d)}
+h1 .en{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(14px,1.7vw,19px);letter-spacing:.24em;color:var(--honey-d);margin-top:12px}
+.lead{font-size:clamp(15.5px,1.7vw,18px);color:var(--ink2);max-width:36em;margin:14px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;padding:15px 30px;border-radius:15px;transition:transform .12s ease,box-shadow .12s ease}
+.btn:active{transform:translateY(2px)}
+.btn-play{background:linear-gradient(180deg,#f7bf4f,#e39b2e);color:#3b2510;border:2px solid #b5761f;box-shadow:0 6px 0 #a5651a,0 16px 30px rgba(180,115,30,.28)}
+.btn-play:hover{filter:brightness(1.04)}
+.btn-ghost{background:var(--paper);border:2px solid rgba(90,60,41,.2);color:var(--ink);box-shadow:0 6px 0 rgba(90,60,41,.12)}
+.btn-ghost:hover{background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:12.5px;font-weight:700;color:var(--ink2);background:rgba(255,250,240,.8);border:1px solid var(--line);padding:5px 11px;border-radius:99px}
+.hero-art{position:relative}
+.hero-art .frame{background:#fffaf0;border:2px solid rgba(90,60,41,.18);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow);transform:rotate(1.2deg)}
+.hero-art img{border-radius:15px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.hero-art .badge{position:absolute;right:-8px;bottom:-14px;background:var(--wood);color:#fff4dd;font-size:13px;font-weight:700;padding:9px 15px;border-radius:12px;box-shadow:0 8px 20px rgba(60,38,22,.28);transform:rotate(-2deg);border:1px solid rgba(255,255,255,.12)}
+@media(max-width:920px){.hero-art{max-width:640px;margin:0 auto}.hero-art .badge{right:8px}}
+section{padding:38px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:clamp(23px,2.8vw,32px);line-height:1.25;color:var(--wood-d);letter-spacing:.01em}
+.sec-head p{margin:0;color:var(--ink2);font-size:14px}
+.kicker{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--honey-d);font-weight:700;display:block;margin-bottom:5px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:0 8px 22px rgba(60,38,22,.06)}
+.card .ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px;background:rgba(233,168,58,.16);border:1px solid rgba(233,168,58,.3)}
+.card h3{margin:0 0 5px;font-size:16.5px;line-height:1.35;color:var(--wood-d)}
+.card p{margin:0;font-size:13.5px;line-height:1.68;color:var(--ink2)}
+.card .tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--sage-d);background:rgba(111,143,90,.12);padding:2px 8px;border-radius:6px}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.shot{grid-column:span 3;position:relative;border-radius:17px;overflow:hidden;border:1px solid var(--line);background:#2b1d14;box-shadow:0 10px 26px rgba(60,38,22,.12)}
+.shot.wide{grid-column:span 6}
+.shot img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.shot.wide img{aspect-ratio:16/7;object-position:center 64%}
+.shot.portrait img{aspect-ratio:16/9;object-fit:cover}
+.shot .cap{position:absolute;left:10px;bottom:10px;background:rgba(32,20,12,.78);color:#fff3da;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:9px;backdrop-filter:blur(4px);line-height:1.4}
+@media(max-width:760px){.shot,.shot.wide{grid-column:span 6}}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:20px 22px;box-shadow:0 8px 22px rgba(60,38,22,.06)}
+.panel h3{margin:0 0 10px;font-size:17px;color:var(--wood-d);display:flex;align-items:center;gap:8px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--ink2)}
+kbd{font-family:Consolas,"SFMono-Regular",monospace;font-size:12px;font-weight:700;color:var(--wood-d);background:#fff;border:1px solid rgba(90,60,41,.26);border-bottom-width:2px;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.panel ul{margin:8px 0 0;padding-left:1.15em;color:var(--ink2);font-size:14px;line-height:1.8}
+.panel li b{color:var(--ink)}
+.note{font-size:13px;color:var(--ink2);background:rgba(255,250,240,.7);border:1px dashed rgba(90,60,41,.28);border-radius:14px;padding:13px 16px;line-height:1.75;margin-top:12px}
+.note b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;margin-top:12px;color:var(--ink2);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{color:var(--sage-d);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(69,96,60,.3)}
+footer a:hover{color:var(--wood-d)}
+.ribbon{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ribbon span{font-size:12px;font-weight:700;color:var(--ink2);background:rgba(111,143,90,.1);padding:4px 10px;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="sun" aria-hidden="true"></span><span><b>暖阳小农场</b><small>SUNNY HOLLOW FARM</small></span></a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#new">本轮更新</a>
+      <a href="#gallery">实机截图</a>
+      <a href="#how">怎么玩</a>
+      <a class="go" href="sunny-farm/">▶ 开始游戏</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">☀ 在线可玩 · 单文件 · 支持离线</span>
+        <h1>暖阳小农场<span class="en">SUNNY HOLLOW FARM</span></h1>
+        <p class="lead">从一间暖烘烘的小屋开始的 2D 像素种田生活：读奶奶的来信、开垦荒地、种萝卜、寄信；去暖阳集市逛店、去池塘垂钓、沿着小径到海风湾乘船出海；累了回到屋里，坐在钢琴凳上弹一曲、听一张留声机唱片、打开收音机接上真实的网络电台，或者翻翻农舍旁刚送到的《暖阳镇日报》。</p>
+        <div class="cta">
+          <a class="btn btn-play" href="sunny-farm/">▶ 开始游戏</a>
+          <a class="btn btn-ghost" href="#gallery">看看实机截图</a>
+        </div>
+        <div class="chips">
+          <span class="chip">9.78 MB 单文件</span>
+          <span class="chip">35 个模块 · 167 sprites</span>
+          <span class="chip">13 首原创音乐</span>
+          <span class="chip">键鼠 · 手柄 · 手机横屏</span>
+          <span class="chip">大屏高清渲染</span>
+          <span class="chip">第一轮 → 第十轮</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="frame"><img src="assets/cover.jpg" width="1600" height="900" alt="《暖阳小农场》农场实机画面（1920×1080 高清渲染）"></div>
+        <span class="badge">☀ 最新：第十轮 · 大屏清晰 / 手柄 / 手机横屏</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="new">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker">ROUND 10 · 2026.12</span><h2>这一轮，让大屏更清晰，也更好上手</h2></div>
+        <p>从你截图里的「海风 · 南风 4级」开始，一路把输入方式补齐。</p>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="ico">🔍</div><h3>大屏字体不再糊</h3><p>主画布按屏幕原生分辨率渲染（1280→1188×668、1920→1828×1028），canvas 里的飘字、路牌与数值变锐利；像素画依旧保持清晰颗粒。海风/冲浪/驾船 HUD 改为真实文字面板：1920 下主字 27px、风玫瑰 62px，任何大屏都清晰。</p><span class="tag">高清主画布 · 海面 HUD DOM</span></div>
+        <div class="card"><div class="ico">🎮</div><h3>手柄操作</h3><p>支持标准布局手柄（Xbox / PS / Switch Pro 等）：左摇杆移动、A 互动、B 返回、X 使用/跳、Y 背包、LB/RB 切工具/切页、LT 冲刺/刹车、Start 地图。钢琴里 A/X/Y/LB/RB/RT 还能弹 C4–F4，弹个和弦没问题。</p><span class="tag">Gamepad API · 标准映射</span></div>
+        <div class="card"><div class="ico">📱</div><h3>手机横屏触控</h3><p>横屏即玩：左下虚拟摇杆（支持斜向、多指），右下 A 互动 / B 使用·跳 / Shift 冲·刹 / 返回，以及工具、背包、地图、切页小按钮。竖屏会提示「请把手机横过来」。打开地图/钢琴/报纸等界面时自动切到界面自己的触控。</p><span class="tag">虚拟摇杆 · 多指触控</span></div>
+        <div class="card"><div class="ico">📖</div><h3>帮助第 11 章</h3><p>游戏内帮助新增「手柄操作与手机横屏」：手柄映射、手柄弹钢琴、手机按钮、大屏清晰度与省电模式，一页讲清。想省电/省 GPU，按 <kbd>P</kbd> 切到「省电」即可把高清画布降到 1280×720。</p><span class="tag">11 章 24 卡 · 跟着版本更新</span></div>
+      </div>
+      <div class="note"><b>R9 起的音乐与报纸也都在：</b>屋里能坐在琴凳上弹 <b>36 键钢琴</b>（7 首曲目、自动演奏亮键、支持触摸多点）、听 <b>5 张原创留声机唱片</b>、<b>8 个场景各自不同的原创 BGM</b>；厨房台面的复古收音机接上 <b>7 个真实网络电台</b>（SomaFM 6 台 + Radio Paradise，需联网）；农舍旁的报架上每天有新的《暖阳镇日报》（4 季 16 篇头条 + 天气/菜价/来信/广告）。</div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker">GALLERY · 实机</span><h2>实机截图</h2></div>
+        <p>以下均为游戏内真实画面（点开游戏可亲自体验）。</p>
+      </div>
+      <div class="gallery">
+        <div class="shot wide"><img src="assets/sea-hud.jpg" width="802" height="232" alt="1920 大屏下的海风 HUD 面板 2× 裁切：海风 · 西南风 3级，阵风 69% · 顺风助推"><span class="cap">海风 HUD：真实文字面板（1920 大屏 2× 裁切）</span></div>
+        <div class="shot"><img src="assets/piano.jpg" width="1280" height="720" alt="房间音乐角的钢琴界面：暖木烛光月夜、36 键、7 首曲目册"><span class="cap">钢琴 · 暖阳音乐角（7 首曲目 + 自动演奏）</span></div>
+        <div class="shot"><img src="assets/radio.jpg" width="1280" height="720" alt="收音机界面：调频刻度盘、ON AIR 灯与 7 个真实电台"><span class="cap">网络收音机 · 7 个真实电台在线收听</span></div>
+        <div class="shot"><img src="assets/news.jpg" width="1280" height="720" alt="《暖阳镇日报》排版：报头、天气、头条、插图、菜价与来信"><span class="cap">《暖阳镇日报》· 每天/每季换刊</span></div>
+        <div class="shot"><img src="assets/mobile.jpg" width="1280" height="591" alt="手机横屏 844×390：左下虚拟摇杆与右下动作按钮"><span class="cap">手机横屏 · 虚拟摇杆 + 动作按钮</span></div>
+        <div class="shot"><img src="assets/gramophone.jpg" width="1280" height="720" alt="留声机界面：黄铜大喇叭、旋转黑胶与 5 张原创唱片"><span class="cap">留声机 · 5 张原创唱片，关闭界面继续播</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker">HOW TO PLAY</span><h2>怎么玩</h2></div>
+        <p>点「开始游戏」后按 <kbd>Enter</kbd> / 点画面开始；游戏内按 <kbd>H</kbd> 随时看完整帮助。</p>
+      </div>
+      <div class="how">
+        <div class="panel">
+          <h3>⌨ 键鼠（桌面）</h3>
+          <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键 移动 · <kbd>E</kbd> 互动 · <kbd>空格</kbd>/左键 使用工具 · <kbd>1</kbd>–<kbd>4</kbd> 换工具 · <kbd>Tab</kbd> 切栏 · <kbd>B</kbd> 背包 · <kbd>F</kbd> 家居 · <kbd>M</kbd> 地图 · <kbd>H</kbd> 帮助 · <kbd>N</kbd> 静音 · <kbd>P</kbd> 性能模式（自动/流畅/省电）</div>
+          <ul>
+            <li><b>小屋</b>：走到钢琴旁按 <b>E</b> 坐下弹琴；留声机在边桌、收音机在厨房台面。</li>
+            <li><b>大农场</b>：锄地→播种→浇水→收获；南边小径去海风湾，左边门进原始森林。</li>
+            <li><b>海风湾</b>：上船出海、找岛、冲浪、潜水器、海钓；<b>雪山</b>从地图（M）快速前往，或从森林/海滩路线走。</li>
+          </ul>
+          <div class="ribbon"><span>?</span><span>首轮 Enter/点击后才出声</span><span>除网络电台外全部离线</span><span>存档在浏览器本地</span></div>
+        </div>
+        <div class="panel">
+          <h3>🎮 手柄 / 📱 手机横屏</h3>
+          <ul>
+            <li><b>手柄</b>：左摇杆/十字键移动；<b>A</b> 互动（标题=开始）；<b>B</b> 返回/关闭；<b>X</b> 使用/跳；<b>Y</b> 背包（关闭请按 B）；<b>LB/RB</b> 切工具/切栏；<b>LT</b> 按住冲刺/刹车；<b>RT</b> 使用/跳；<b>Start</b> 地图；<b>Back</b> 帮助。钢琴里 A/X/Y/LB/RB/RT = C4/E4/G4/C5/D5/F4。</li>
+            <li><b>手机</b>：横屏后左下摇杆 + 右下动作按钮；竖屏会提示旋转；打开地图/背包/钢琴/收音机/报纸时用这些界面自己的触控。</li>
+            <li><b>大屏清晰度</b>：自动按屏幕分辨率渲染；按 <b>P</b> 切「省电」可降低分辨率换更低 GPU 占用。</li>
+            <li><b>声与音乐</b>：全部原创演奏/编曲（13 首）；收音机为真实第三方公开流（SomaFM / Radio Paradise），版权归各电台，仅在线收听、不录制。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><b>关于在线版：</b>本页托管在 GitHub Pages。游戏本体是一个约 9.78 MB 的自包含 HTML（图片、书稿、13 首音乐全部内嵌），下载到本地双击也能玩；只有网络收音机需要联网。首次进入请点「开始游戏」→ 按 <kbd>Enter</kbd> 或点击标题画面（浏览器要求用户手势后才能出声）。若某个电台在当前网络/地区连不上，游戏内会显示「信号没接上」并可重试；其它内容完全离线可用。</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>暖阳小农场 · Sunny Hollow Farm</b> — 一款慢慢做、慢慢逛的像素生活小游戏。<br>素材：Kenney CC0 基础素材 + 大量项目自绘；音乐为项目原创合成；第三方电台版权归各电台。</div>
+    <div><a href="sunny-farm/">▶ 进入游戏</a> · <a href="https://github.com/great2233/dsh-games" rel="noopener">GitHub 仓库</a> · 由 DSH Game Studio 构建与发布</div>
+  </div>
+</footer>
+</body>
+</html>

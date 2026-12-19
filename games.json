@@ -1,0 +1,19 @@
+{
+  "format": "dsh-games-feed",
+  "version": 1,
+  "name": "great2233 的小游戏",
+  "author": "great2233",
+  "updatedAt": "2026-12-19T16:13:15.783Z",
+  "games": [
+    {
+      "slug": "sunny-farm",
+      "title": "暖阳小农场",
+      "url": "sunny-farm/",
+      "cover": "sunny-farm/cover.jpg",
+      "dimension": "2d",
+      "orientation": "landscape",
+      "publishedAt": "2026-12-19T16:13:15.783Z"
+    }
+  ],
+  "wall": null
+}
